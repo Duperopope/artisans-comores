@@ -114,6 +114,7 @@ export default function RootLayout({
         </a>
         <AuthProvider>
           <ContentProvider>
+            <div className="bg-sand-100 text-ocean-900 px-4 py-2 text-center text-sm">Maquette de démonstration · Profils et travaux fictifs · Aucune demande transmise</div>
             <Navbar />
             <main id="main-content">{children}</main>
             <Footer />

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import Animated from "@/components/ui/Animated";
 import { useContent } from "@/components/ContentProvider";
@@ -97,7 +98,7 @@ export default function Services() {
                     </p>
                   </div>
                   <div className="mt-auto pt-2">
-                    <a
+                    <Link
                       href={`/artisans/${service.id}`}
                       className="btn-ghost text-sm px-0 gap-1 hover:gap-2 transition-all"
                       aria-label={`En savoir plus sur ${service.title}`}
@@ -106,7 +107,7 @@ export default function Services() {
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                         <path d="M5 12h14M12 5l7 7-7 7" />
                       </svg>
-                    </a>
+                    </Link>
                   </div>
                 </article>
               </Animated>

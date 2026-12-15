@@ -1,15 +1,20 @@
 {
   "hero": {
-    "badge": "Artisans qualifiés — Comores",
-    "headline": "Vos travaux aux Comores,",
-    "headlineAccent": "réalisés par des mains de maître",
-    "subheadline": "Nous connectons la diaspora comorienne en France avec nos artisans expérimentés aux Comores. Plomberie, électricité, gros œuvre et finition — un seul interlocuteur, une confiance absolue.",
-    "cta1Text": "Obtenir un devis gratuit",
-    "cta2Text": "Nos services",
+    "badge": "Démonstration — Comores",
+    "headline": "Imaginez vos travaux aux Comores,",
+    "headlineAccent": "du métier au projet",
+    "subheadline": "Explorez quatre fiches métier et des exemples fictifs, puis préparez un brouillon de travaux sur votre appareil.",
+    "cta1Text": "Préparer un brouillon",
+    "cta2Text": "Explorer les métiers",
     "stats": [
-      
-      { "value": "7 jours", "label": "Pour votre devis" },
-      { "value": "100%", "label": "Qualité garantie" }
+      {
+        "value": "4",
+        "label": "Fiches métier"
+      },
+      {
+        "value": "12",
+        "label": "Exemples fictifs"
+      }
     ]
   },
   "services": [

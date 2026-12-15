@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useAuth } from "@/components/AuthProvider";
 
 function Avatar({ name, picture }: { name: string; picture?: string }) {
@@ -14,7 +15,7 @@ function Avatar({ name, picture }: { name: string; picture?: string }) {
 
   if (picture) {
     return (
-      <img
+      <Image width={32} height={32} unoptimized
         src={picture}
         alt=""
         className="w-8 h-8 rounded-full object-cover"

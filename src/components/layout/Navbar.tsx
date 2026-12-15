@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import UserMenu from "@/components/layout/UserMenu";
 
-const PLATFORM_URL = process.env.NEXT_PUBLIC_PLATFORM_URL ?? "https://kairosforge-platform.vercel.app";
+const PLATFORM_URL = process.env.NEXT_PUBLIC_PLATFORM_URL;
 
 const navLinks = [
   { href: "/#services", label: "Nos services" },
@@ -43,7 +43,8 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          {!loading && !user && (
+          {!user && !PLATFORM_URL && <Link href="/contact" className="btn-primary text-sm py-2 px-5">Brouillon de travaux</Link>}
+          {!loading && !user && PLATFORM_URL && (
             <>
               <Link
                 href={`${PLATFORM_URL}/login`}
@@ -57,14 +58,14 @@ export default function Navbar() {
                 Connexion
               </Link>
               <Link href="/contact" className="btn-primary text-sm py-2 px-5">
-                Devis gratuit
+                Brouillon de travaux
               </Link>
             </>
           )}
           {!loading && user && (
             <>
               <Link href="/contact" className="btn-primary text-sm py-2 px-5">
-                Devis gratuit
+                Brouillon de travaux
               </Link>
               <UserMenu />
             </>
@@ -114,7 +115,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2 flex flex-col gap-2">
-              {!loading && !user && (
+              {!loading && !user && PLATFORM_URL && (
                 <Link
                   href={`${PLATFORM_URL}/login`}
                   className="flex items-center justify-center gap-2 text-sm font-medium text-ocean-600 border border-ocean-200 rounded-xl py-2.5 hover:bg-ocean-50 transition-colors"
@@ -149,7 +150,7 @@ export default function Navbar() {
                 className="btn-primary text-sm w-full justify-center"
                 onClick={() => setMenuOpen(false)}
               >
-                Devis gratuit
+                Brouillon de travaux
               </Link>
             </li>
           </ul>
