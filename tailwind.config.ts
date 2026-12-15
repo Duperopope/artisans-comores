@@ -10,6 +10,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        neutral: {400: "#686868", 500: "#606060"},
         ocean: {
           50: "#EFF8FF",
           100: "#DBEAFE",
@@ -36,7 +37,7 @@ const config: Config = {
           100: "#FFEDD5",
           400: "#FB923C",
           500: "#F97316",
-          600: "#C45E2A",
+          600: "#A64A20",
           700: "#9A4420",
         },
         sand: {
@@ -46,8 +47,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        outfit: ["var(--font-outfit)", "system-ui", "sans-serif"],
-        inter: ["var(--font-inter)", "system-ui", "sans-serif"],
+        outfit: ["var(--font-local)", "system-ui", "sans-serif"],
+        inter: ["var(--font-local)", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "2xl": "1rem",

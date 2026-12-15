@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ContentProvider } from "@/components/ContentProvider";
 import { AuthProvider } from "@/components/AuthProvider";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const typography = localFont({
+  src: "./fonts/manrope.woff2",
+  weight: "200 800",
   display: "swap",
-  variable: "--font-outfit",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-  variable: "--font-inter",
+  variable: "--font-local",
 });
 
 export const metadata: Metadata = {
@@ -101,7 +94,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${outfit.variable} ${inter.variable}`}>
+    <html lang="fr" className={`${typography.variable}`}>
       <head>
         <script
           type="application/ld+json"

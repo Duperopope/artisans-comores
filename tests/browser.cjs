@@ -35,6 +35,7 @@ const server = http.createServer(async (req, res) => {
       await page.goto(base + '/');
       await page.getByRole('link', {name:'En savoir plus sur Plomberie',exact:true}).click();
       await page.waitForURL(/\/artisans\/plombier\/?$/);
+      await page.waitForLoadState('networkidle');
       assert.equal(new URL(page.url()).pathname.replace(/\/?$/, '/'), prefix + '/artisans/plombier/');
       await page.goto(base + '/galerie/');
       await page.waitForFunction(count => document.querySelectorAll('article').length===count,12);
@@ -48,6 +49,7 @@ const server = http.createServer(async (req, res) => {
       await page.waitForFunction(count => document.querySelectorAll('article').length===count,12);
       await page.locator('article a').first().click();
       await page.waitForURL(/\/artisans\/plombier\/?$/);
+      await page.waitForLoadState('networkidle');
       assert.equal(new URL(page.url()).pathname.replace(/\/?$/, '/'),prefix+'/artisans/plombier/');
       assert.equal(await page.locator('a[href*="wa.me"]').count(),0);
       await page.goto(base+'/contact/');
@@ -62,6 +64,18 @@ const server = http.createServer(async (req, res) => {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       assert.deepEqual(errors,[]); assert.deepEqual(unexpected,[]);
       if(process.env.CAPTURE_DIR){await fs.mkdir(process.env.CAPTURE_DIR,{recursive:true});await page.goto(base+'/galerie/');await page.screenshot({path:path.join(process.env.CAPTURE_DIR,'gallery-'+width+'.png')});}
+      for (const route of ['/', '/galerie/', '/contact/', '/artisans/plombier/']) {
+        await page.goto(base + route);
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator('main').count(), 1);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        if (process.env.AXE_SOURCE) {
+          await page.addScriptTag({path:process.env.AXE_SOURCE});
+          const violations = await page.evaluate(async () => (await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)})));
+          assert.deepEqual(violations, [], 'Accessibility ' + route);
+        }
+        if (process.env.CAPTURE_DIR) await page.screenshot({path:path.join(process.env.CAPTURE_DIR, route.replaceAll('/','-')+'-'+width+'.png')});
+      }
       await context.close();console.log('PASS parcours',width);
     }
     const page=await browser.newPage({javaScriptEnabled:false});await page.goto(base+'/contact/');assert(await page.locator('form').isHidden());assert.equal(await page.locator('a[href*="wa.me"]').count(),0); console.log('PASS sans JavaScript');
