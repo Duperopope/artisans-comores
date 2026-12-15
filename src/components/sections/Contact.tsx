@@ -43,7 +43,7 @@ export default function Contact() {
   const start = () => {
     setSample({ ...example }); setSampleDraft(""); setGuided(true);
     window.history.replaceState(null, "", "#demo");
-    requestAnimationFrame(() => { guideHeading.current?.focus(); guideHeading.current?.scrollIntoView({ block: "center" }); });
+    requestAnimationFrame(() => { guideHeading.current?.focus(); guideHeading.current?.scrollIntoView({ block: "center", behavior: "instant" }); });
   };
   const stop = () => {
     setGuided(false);
@@ -71,7 +71,7 @@ export default function Contact() {
     const values = new FormData(e.currentTarget);
     const service = specialties.find(item => item.value === values.get("specialty"))?.label;
     setDraft(["BROUILLON DE DEMANDE — NON TRANSMIS", "", ...[["Nom", values.get("name")], ["Téléphone", values.get("phone")], ["Email", values.get("email")], ["Travaux", service], ["Description", values.get("message")]].map(([label, value]) => label + " — " + String(value || "").trim())].join("\n"));
-    if (guided) requestAnimationFrame(() => { resultHeading.current?.focus(); resultHeading.current?.scrollIntoView({ block: "center" }); });
+    if (guided) requestAnimationFrame(() => { resultHeading.current?.focus(); resultHeading.current?.scrollIntoView({ block: "center", behavior: "instant" }); });
   }
 
   function downloadDraft() {

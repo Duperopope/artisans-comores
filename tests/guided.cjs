@@ -21,6 +21,7 @@ const server = createServer(path.resolve(process.env.SITE_DIR || path.join(__dir
       });
       await page.goto(base + '/#demo');
       await page.getByRole('heading', { name: 'Un projet prêt à essayer.' }).waitFor();
+      await page.waitForFunction(()=>{ const box=document.querySelector('.guided-card h3')?.getBoundingClientRect(); return box && box.top>=64 && box.bottom<innerHeight; });
       assert.equal(await page.inputValue('#name'), 'Maison exemple');
       await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
       assert.deepEqual(await page.evaluate(async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)), []);
