@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import UserMenu from "@/components/layout/UserMenu";
@@ -15,10 +15,11 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { user, loading, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-sand-200 shadow-sm">
+    <header onKeyDown={(event) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }} className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-sand-200 shadow-sm">
       <nav
         className="container-custom flex items-center justify-between h-16"
         aria-label="Navigation principale"
@@ -74,6 +75,8 @@ export default function Navbar() {
         <div className="md:hidden flex items-center gap-2">
           {!loading && user && <UserMenu />}
           <button
+            ref={menuButton}
+            aria-controls="mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
             className="p-2 rounded-lg text-ocean-900 hover:bg-sand-100 transition-colors"
             aria-expanded={menuOpen}
@@ -97,7 +100,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-sand-200 bg-white">
+        <div id="mobile-navigation" className="md:hidden border-t border-sand-200 bg-white">
           <ul className="container-custom py-4 flex flex-col gap-1" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>

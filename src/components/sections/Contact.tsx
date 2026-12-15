@@ -32,11 +32,8 @@ export default function Contact() {
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 800);
+    setLoading(false);
+    setSubmitted(true);
   }
 
   return (
@@ -67,32 +64,28 @@ export default function Contact() {
           </Animated>
 
           <Animated direction="right" delay={0.1} className="bg-white rounded-3xl p-8 shadow-glass">
-            {submitted ? (
-              <div className="text-center py-8">
-                <div className="w-16 h-16 rounded-full bg-tropical-100 text-tropical-600 flex items-center justify-center mx-auto mb-4">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-8 h-8">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
+            {submitted && (
+              <div className="text-center py-8" role="status" aria-live="polite">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-2">
-                  Message envoyé !
+                  Envoi indisponible
                 </h3>
                 <p className="text-neutral-500 font-inter text-sm">
-                  Merci pour votre demande. Nous vous répondrons dans les 48h.
+                  Ce formulaire de démonstration ne transmet aucune demande. Votre message n’a pas été envoyé.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
                   className="btn-ghost mt-6 text-sm"
                 >
-                  Envoyer une autre demande
+                  Revenir au formulaire
                 </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+            )}
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-6">
                   Demande de devis
                 </h3>
 
+                <p className="text-sm text-neutral-600">Démonstration du formulaire. Aucune demande ne sera transmise.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="form-label">
@@ -185,7 +178,7 @@ export default function Contact() {
                       Envoi en cours…
                     </>
                   ) : (
-                    "Envoyer ma demande"
+                    "Tester le formulaire"
                   )}
                 </button>
 
@@ -193,7 +186,6 @@ export default function Contact() {
                   Vos données sont utilisées uniquement pour traiter votre demande.
                 </p>
               </form>
-            )}
           </Animated>
         </div>
       </div>
