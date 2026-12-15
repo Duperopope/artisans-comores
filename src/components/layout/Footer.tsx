@@ -31,7 +31,7 @@ export default function Footer() {
                 { label: "Galerie", href: "/galerie" },
               ].map((s) => (
                 <li key={s.href}>
-                  <Link href={s.href} className="hover:text-terracotta-400 transition-colors">
+                  <Link prefetch={false} href={s.href} className="hover:text-terracotta-400 transition-colors">
                     {s.label}
                   </Link>
                 </li>
@@ -46,12 +46,12 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 font-inter text-sm text-white/60" role="list">
               <li>
-                <Link href="/contact" className="hover:text-terracotta-400 transition-colors">
+                <Link prefetch={false} href="/contact" className="hover:text-terracotta-400 transition-colors">
                   Préparer un brouillon
                 </Link>
               </li>
               <li>
-                <Link href="/a-propos" className="hover:text-terracotta-400 transition-colors">
+                <Link prefetch={false} href="/a-propos" className="hover:text-terracotta-400 transition-colors">
                   À propos
                 </Link>
               </li>

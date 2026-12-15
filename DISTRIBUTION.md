@@ -1,4 +1,4 @@
-# Distribution 0.1.1
+# Distribution 0.1.2
 
 Artisans Comores est une maquette interactive. Les profils et exemples sont fictifs. Le brouillon de travaux reste dans le navigateur et peut être téléchargé en texte. Aucun message n’est envoyé.
 

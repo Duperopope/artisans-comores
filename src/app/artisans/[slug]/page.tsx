@@ -60,9 +60,9 @@ export default async function ArtisanPage({ params }: Props) {
       {/* Breadcrumb */}
       <nav aria-label="Fil d'ariane" className="bg-sand-50 border-b border-sand-200">
         <div className="container-custom py-3 flex items-center gap-2 text-sm font-inter text-neutral-500">
-          <Link href="/" className="hover:text-ocean-600 transition-colors">Accueil</Link>
+          <Link prefetch={false} href="/" className="hover:text-ocean-600 transition-colors">Accueil</Link>
           <span aria-hidden="true">/</span>
-          <Link href="/#services" className="hover:text-ocean-600 transition-colors">Nos services</Link>
+          <Link prefetch={false} href="/#services" className="hover:text-ocean-600 transition-colors">Nos services</Link>
           <span aria-hidden="true">/</span>
           <span className="text-ocean-900 font-medium" aria-current="page">{artisan.specialty}</span>
         </div>
@@ -93,7 +93,7 @@ export default async function ArtisanPage({ params }: Props) {
                 </svg>
                 Contact fictif · Maquette
               </a>
-              <Link href="/contact" className="btn-secondary">
+              <Link prefetch={false} href="/contact" className="btn-secondary">
                 Préparer un brouillon
               </Link>
             </div>
@@ -172,7 +172,7 @@ export default async function ArtisanPage({ params }: Props) {
             >
               Contacts de démonstration
             </a>
-            <Link href="/contact" className="btn-secondary border-white/30 text-white hover:bg-white/10">
+            <Link prefetch={false} href="/contact" className="btn-secondary border-white/30 text-white hover:bg-white/10">
               Formulaire de contact
             </Link>
           </div>

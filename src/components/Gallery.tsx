@@ -133,7 +133,7 @@ export default function Gallery() {
                   </div>
                   <h2 className="font-outfit font-semibold text-ocean-900 text-base mb-1">{projet.titre}</h2>
                   <p className="text-sm text-neutral-500 font-inter leading-relaxed">{projet.description}</p>
-                  <Link className="btn-ghost mt-3" href={`/artisans/${({plomberie: "plombier", electricite: "electricien", "gros-oeuvre": "gros-oeuvre", finition: "finition"})[projet.categorie]}`}>Voir la fiche métier</Link>
+                  <Link prefetch={false} className="btn-ghost mt-3" href={`/artisans/${({plomberie: "plombier", electricite: "electricien", "gros-oeuvre": "gros-oeuvre", finition: "finition"})[projet.categorie]}`}>Voir la fiche métier</Link>
                 </div>
               </article>
             ))}
@@ -150,7 +150,7 @@ export default function Gallery() {
           <p className="text-neutral-500 font-inter mb-8 leading-relaxed">
             Décrivez vos travaux et téléchargez un brouillon local. Aucune demande ne sera transmise.
           </p>
-          <Link href="/contact" className="btn-primary">
+          <Link prefetch={false} href="/contact" className="btn-primary">
             Préparer un brouillon
           </Link>
         </div>

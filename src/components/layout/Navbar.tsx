@@ -19,7 +19,7 @@ export default function Navbar() {
         className="container-custom flex items-center justify-between h-16"
         aria-label="Navigation principale"
       >
-        <Link href="/" className="font-outfit font-bold text-xl text-ocean-900 tracking-tight inline-flex items-center py-1">
+        <Link prefetch={false} href="/" className="font-outfit font-bold text-xl text-ocean-900 tracking-tight inline-flex items-center py-1">
           Artisans<span className="text-terracotta-600">Comores</span>
         </Link>
 
@@ -27,7 +27,7 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-8" role="list">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <Link
+              <Link prefetch={false}
                 href={link.href}
                 className="font-inter text-neutral-600 hover:text-ocean-600 transition-colors duration-200 text-sm font-medium inline-flex items-center py-1"
               >
@@ -38,7 +38,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          <Link href="/contact" className="btn-primary text-sm py-2 px-5">Brouillon de travaux</Link>
+          <Link prefetch={false} href="/contact" className="btn-primary text-sm py-2 px-5">Brouillon de travaux</Link>
         </div>
 
         <div className="md:hidden flex items-center gap-2">
@@ -72,7 +72,7 @@ export default function Navbar() {
           <ul className="container-custom py-4 flex flex-col gap-1" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link
+                <Link prefetch={false}
                   href={link.href}
                   className="block font-inter text-neutral-700 hover:text-ocean-600 py-3 transition-colors"
                   onClick={() => setMenuOpen(false)}
@@ -82,7 +82,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2 flex flex-col gap-2">
-              <Link
+              <Link prefetch={false}
                 href="/contact"
                 className="btn-primary text-sm w-full justify-center"
                 onClick={() => setMenuOpen(false)}

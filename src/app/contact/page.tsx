@@ -29,7 +29,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {artisans.map((artisan) => {
               return (
-                <Link
+                <Link prefetch={false}
                   key={artisan.slug}
                   href={`/artisans/${artisan.slug}`}
                   className="artisan-card p-5 flex flex-col gap-3 group hover:border-tropical-500"

@@ -18,10 +18,10 @@ export default function AboutPage() { return <>
   </div></section>
   <section className="section-padding bg-white"><div className="container-custom">
     <h2 className="section-heading mb-8">Les métiers de la démonstration</h2>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{artisans.map(a=><Link className="artisan-card p-6" key={a.slug} href={`/artisans/${a.slug}`}><h3 className="font-bold text-lg">{a.specialty}</h3><p className="text-neutral-600 mt-2">Consulter la fiche fictive</p></Link>)}</div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{artisans.map(a=><Link prefetch={false} className="artisan-card p-6" key={a.slug} href={`/artisans/${a.slug}`}><h3 className="font-bold text-lg">{a.specialty}</h3><p className="text-neutral-600 mt-2">Consulter la fiche fictive</p></Link>)}</div>
   </div></section>
   <section className="section-padding bg-ocean-950 text-white"><div className="container-custom max-w-2xl">
     <h2 className="text-3xl font-bold mb-4">Un espace pour préparer vos idées</h2><p className="text-white/75 mb-6">Aucun devis, réservation ou message n’est envoyé. Le brouillon reste local et son téléchargement vous permet de le conserver.</p>
-    <Link href="/contact" className="btn-primary">Préparer un brouillon</Link>
+    <Link prefetch={false} href="/contact" className="btn-primary">Préparer un brouillon</Link>
   </div></section>
 </>; }

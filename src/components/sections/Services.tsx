@@ -98,7 +98,7 @@ export default function Services() {
                     </p>
                   </div>
                   <div className="mt-auto pt-2">
-                    <Link
+                    <Link prefetch={false}
                       href={`/artisans/${service.id}`}
                       className="btn-ghost text-sm px-0 gap-1 hover:gap-2 transition-all"
                       aria-label={`En savoir plus sur ${service.title}`}

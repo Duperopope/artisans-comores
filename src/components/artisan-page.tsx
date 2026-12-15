@@ -34,7 +34,7 @@ export default function ArtisanPage({
           <h1 className="text-4xl font-bold mb-4">{specialty}</h1>
           <p className="text-xl opacity-90 mb-6 max-w-xl mx-auto">{tagline}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="btn-primary bg-white !text-gray-900 hover:!bg-gray-100">
+            <Link prefetch={false} href="/contact" className="btn-primary bg-white !text-gray-900 hover:!bg-gray-100">
               Préparer un brouillon
             </Link>
             <a
@@ -81,7 +81,7 @@ export default function ArtisanPage({
               <p className="text-gray-900">Aucune demande transmise</p>
             </div>
             <div className="pt-4 border-t border-gray-100">
-              <Link href="/contact" className="btn-primary w-full text-center mb-3">
+              <Link prefetch={false} href="/contact" className="btn-primary w-full text-center mb-3">
                 Préparer un brouillon
               </Link>
               <a
