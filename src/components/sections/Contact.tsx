@@ -43,7 +43,7 @@ export default function Contact() {
   const start = () => {
     setSample({ ...example }); setSampleDraft(""); setGuided(true);
     window.history.replaceState(null, "", "#demo");
-    requestAnimationFrame(() => { guideHeading.current?.focus(); guideHeading.current?.scrollIntoView({ block: "center", behavior: "instant" }); });
+    requestAnimationFrame(() => { guideHeading.current?.focus(); guideHeading.current?.closest(".guided-card")?.scrollIntoView({ block: "start", behavior: "instant" }); });
   };
   const stop = () => {
     setGuided(false);
@@ -144,7 +144,8 @@ export default function Contact() {
                 </h3>
 
                 <p className="text-sm text-neutral-600">Démonstration du formulaire. Aucune demande ne sera transmise.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {guided && <p className="text-sm text-ocean-900">Exemple : Maison exemple · rénovation d’une pièce. Choisissez simplement le service.</p>}
+                <div hidden={guided} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="form-label">
                       Nom complet <span aria-hidden="true" className="text-terracotta-600">*</span>
@@ -178,7 +179,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div>
+                <div hidden={guided}>
                   <label htmlFor="email" className="form-label">
                     Email <span aria-hidden="true" className="text-terracotta-600">*</span>
                   </label>
@@ -215,7 +216,7 @@ export default function Contact() {
                   </select>
                 </div>
 
-                <div>
+                <div hidden={guided}>
                   <label htmlFor="message" className="form-label">
                     Description du projet <span aria-hidden="true" className="text-terracotta-600">*</span>
                   </label>

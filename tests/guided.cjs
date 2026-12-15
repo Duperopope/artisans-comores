@@ -54,7 +54,7 @@ const server = createServer(path.resolve(process.env.SITE_DIR || path.join(__dir
       if (width < 768) await page.getByRole('button',{name:'Ouvrir le menu'}).click();
       await page.getByRole('link', {name:'Essai guidé',exact:true}).click();
       await page.getByRole('heading', {name:'Un projet prêt à essayer.'}).waitFor();
-      await page.fill('#name','Autre exemple');
+      await page.selectOption('#specialty','gros-oeuvre');
       await page.getByRole('button', {name:'Quitter l’essai'}).click();
       assert.equal(await page.inputValue('#name'),'Saisie à conserver');
       assert.equal(await page.locator('pre').textContent(),before);
