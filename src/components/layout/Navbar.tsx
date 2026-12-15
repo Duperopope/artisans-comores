@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 const navLinks = [
+  { href: "/#demo", label: "Essai guidé" },
   { href: "/#services", label: "Nos services" },
   { href: "/galerie", label: "Galerie" },
   { href: "/a-propos", label: "À propos" },
@@ -10,6 +11,13 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  function openGuide(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    setMenuOpen(false);
+    if (href === "/#demo" && document.getElementById("contact")) {
+      event.preventDefault();
+      window.dispatchEvent(new Event("artisans-demo"));
+    }
+  }
   const menuButton = useRef<HTMLButtonElement>(null);
 
 
@@ -29,6 +37,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link prefetch={false}
                 href={link.href}
+                onClick={event => openGuide(event, link.href)}
                 className="font-inter text-neutral-600 hover:text-ocean-600 transition-colors duration-200 text-sm font-medium inline-flex items-center py-1"
               >
                 {link.label}
@@ -74,8 +83,8 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link prefetch={false}
                   href={link.href}
+                onClick={event => openGuide(event, link.href)}
                   className="block font-inter text-neutral-700 hover:text-ocean-600 py-3 transition-colors"
-                  onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
                 </Link>

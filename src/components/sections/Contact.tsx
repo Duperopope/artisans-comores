@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ChangeEvent } from "react";
 import Animated from "@/components/ui/Animated";
 const subscribe = () => () => {};
 
@@ -25,8 +25,43 @@ const specialties = [
   { value: "multiple", label: "Plusieurs services" },
 ];
 
+const empty = { name: "", phone: "", email: "", specialty: "", message: "" };
+const example = { name: "Maison exemple", phone: "", email: "exemple@example.invalid", specialty: "", message: "Exemple fictif : rénovation d’une pièce de la maison. Prévoir une visite pour préciser les travaux." };
+
 export default function Contact() {
-  const [draft, setDraft] = useState("");
+  const [personal, setPersonal] = useState(empty);
+  const [sample, setSample] = useState(example);
+  const [personalDraft, setPersonalDraft] = useState("");
+  const [sampleDraft, setSampleDraft] = useState("");
+  const [guided, setGuided] = useState(false);
+  const entry = useRef<HTMLButtonElement>(null);
+  const guideHeading = useRef<HTMLHeadingElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const values = guided ? sample : personal;
+  const draft = guided ? sampleDraft : personalDraft;
+  const setDraft = guided ? setSampleDraft : setPersonalDraft;
+  const start = () => {
+    setSample({ ...example }); setSampleDraft(""); setGuided(true);
+    window.history.replaceState(null, "", "#demo");
+    requestAnimationFrame(() => { guideHeading.current?.focus(); guideHeading.current?.scrollIntoView({ block: "center" }); });
+  };
+  const stop = () => {
+    setGuided(false);
+    if (location.hash === "#demo") window.history.replaceState(null, "", location.pathname + location.search + "#contact");
+    requestAnimationFrame(() => entry.current?.focus());
+  };
+  useEffect(() => {
+    const check = () => { if (location.hash === "#demo") start(); };
+    const frame = requestAnimationFrame(check);
+    window.addEventListener("hashchange", check);
+    window.addEventListener("artisans-demo", start);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("hashchange", check); window.removeEventListener("artisans-demo", start); };
+  }, []);
+  function update(event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
+    const { name, value } = event.target;
+    (guided ? setSample : setPersonal)(current => ({ ...current, [name]: value }));
+    setDraft("");
+  }
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const c = {sectionLabel: "Maquette interactive", heading: "Préparez votre demande", subheading: "Rédigez un brouillon de travaux et téléchargez-le sur votre appareil. Cette démonstration ne transmet aucune demande.", features: ["Récapitulatif local", "Brouillon téléchargeable", "Aucune transmission du formulaire"]};
 
@@ -36,6 +71,7 @@ export default function Contact() {
     const values = new FormData(e.currentTarget);
     const service = specialties.find(item => item.value === values.get("specialty"))?.label;
     setDraft(["BROUILLON DE DEMANDE — NON TRANSMIS", "", ...[["Nom", values.get("name")], ["Téléphone", values.get("phone")], ["Email", values.get("email")], ["Travaux", service], ["Description", values.get("message")]].map(([label, value]) => label + " — " + String(value || "").trim())].join("\n"));
+    if (guided) requestAnimationFrame(() => { resultHeading.current?.focus(); resultHeading.current?.scrollIntoView({ block: "center" }); });
   }
 
   function downloadDraft() {
@@ -48,7 +84,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-16 section-padding bg-ocean-950">
+    <section onKeyDown={event => { if (guided && event.key === "Escape") { event.preventDefault(); stop(); } }} id="contact" className="scroll-mt-16 section-padding bg-ocean-950">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <Animated direction="left" className="text-white">
@@ -62,6 +98,7 @@ export default function Contact() {
               {c.subheading}
             </p>
 
+            <button hidden={!ready || guided} ref={entry} type="button" className="guided-entry" onClick={start}>Essai guidé <span aria-hidden="true">↗</span></button>
             <ul className="space-y-5" role="list">
               {c.features.map((text, i) => (
                 <li key={i} className="flex items-center gap-3 text-white/70 font-inter text-sm">
@@ -75,9 +112,16 @@ export default function Contact() {
           </Animated>
 
           <Animated direction="right" delay={0.1} className="bg-white rounded-3xl p-8 shadow-glass">
+            {guided && <div className="guided-card">
+              <div className="guided-topline"><span>ESSAI GUIDÉ · {draft ? "2 / 2" : "1 / 2"}</span><button type="button" onClick={stop}>Quitter l’essai</button></div>
+              <h3 ref={guideHeading} tabIndex={-1}>{draft ? "Votre choix devient un brouillon." : "Un projet prêt à essayer."}</h3>
+              <p>{draft ? "Le résultat reprend le service choisi. Vous pouvez le télécharger ou recommencer." : "Choisissez un type de travaux, puis cliquez sur « Préparer mon brouillon ». L’exemple est déjà rempli."}</p>
+              <p className="guided-note">Données fictives, aucun envoi. Votre saisie personnelle est conservée pendant l’essai.</p>
+              {draft && <button type="button" className="guided-replay" onClick={start}>Rejouer l’essai</button>}
+            </div>}
             {draft && (
               <div className="text-center py-8" role="status" aria-live="polite">
-                <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-2">
+                <h3 ref={resultHeading} tabIndex={-1} className="font-outfit font-bold text-ocean-900 text-xl mb-2">
                   Votre brouillon est prêt
                 </h3>
                 <p className="text-neutral-500 font-inter text-sm">
@@ -94,7 +138,7 @@ export default function Contact() {
               </div>
             )}
               <noscript>Activez JavaScript pour préparer un brouillon local. Aucun champ de saisie n’est disponible sans JavaScript.</noscript>
-              <form hidden={!ready} onChange={() => setDraft("")} onSubmit={handleSubmit} className="space-y-5">
+              <form hidden={!ready} onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-6">
                   Brouillon de travaux
                 </h3>
@@ -108,6 +152,8 @@ export default function Contact() {
                     <input
                       id="name"
                       name="name"
+                      value={values.name}
+                      onChange={update}
                       type="text"
                       required
                       autoComplete="name"
@@ -122,6 +168,8 @@ export default function Contact() {
                     <input
                       id="phone"
                       name="phone"
+                      value={values.phone}
+                      onChange={update}
                       type="tel"
                       autoComplete="tel"
                       className="form-field"
@@ -137,6 +185,8 @@ export default function Contact() {
                   <input
                     id="email"
                     name="email"
+                      value={values.email}
+                      onChange={update}
                     type="email"
                     required
                     autoComplete="email"
@@ -152,9 +202,10 @@ export default function Contact() {
                   <select
                     id="specialty"
                     name="specialty"
+                      value={values.specialty}
+                      onChange={update}
                     required
                     className="form-field bg-white"
-                    defaultValue=""
                   >
                     {specialties.map((opt) => (
                       <option key={opt.value} value={opt.value} disabled={opt.value === ""}>
@@ -171,6 +222,8 @@ export default function Contact() {
                   <textarea
                     id="message"
                     name="message"
+                      value={values.message}
+                      onChange={update}
                     required
                     rows={4}
                     className="form-field resize-none"

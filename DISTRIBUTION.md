@@ -1,4 +1,4 @@
-# Distribution 0.1.2
+# Distribution 0.1.3
 
 Artisans Comores est une maquette interactive. Les profils et exemples sont fictifs. Le brouillon de travaux reste dans le navigateur et peut être téléchargé en texte. Aucun message n’est envoyé.
 
@@ -45,3 +45,11 @@ Les deux constructions produisent le dossier out. Conserver chaque archive avant
 ## Limites
 
 La démonstration ne propose pas de réservation, de devis chiffré, de messagerie ou d’annuaire de vrais professionnels. Les données sont intégrées à la construction. Le site ne propose aucune connexion ni administration. Pour publier à une autre adresse, définissez SITE_URL avant de compiler afin de personnaliser le plan du site.
+
+## Essai guidé
+
+Le lien [Essai guidé](https://duperopope.github.io/artisans-comores/#demo) ouvre un exemple prérempli : choisissez un type de travaux, puis préparez le brouillon. Le résultat et son téléchargement utilisent le même formulaire que la saisie libre. Aucun compte, connexion ou envoi.
+
+Quittez avec le bouton ou Échap depuis le formulaire. Votre saisie et votre brouillon personnels sont restaurés ; rejouer ne réinitialise que les données fictives. Les données restent en mémoire et disparaissent à la fermeture de la page. Le lien fonctionne aussi sous `/contact/#demo`.
+
+Les tests de l’essai couvrent 320, 390 et 1440 pixels, le clavier, la conservation de la saisie, le téléchargement, les contrôles axe WCAG AA et le blocage de toute requête externe ou écriture réseau.

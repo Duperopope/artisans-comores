@@ -2,7 +2,7 @@
 
 Démonstration d’un annuaire de métiers du bâtiment. Les profils et travaux sont fictifs. Aucun contact téléphonique ni envoi de demande n’est proposé. Le formulaire crée un récapitulatif local et télécharge un brouillon texte.
 
-[Essayer la maquette](https://duperopope.github.io/artisans-comores/) · [Télécharger la version 0.1.2](https://github.com/Duperopope/artisans-comores/releases/tag/v0.1.2)
+[Essayer la maquette](https://duperopope.github.io/artisans-comores/) · [Télécharger la version 0.1.3](https://github.com/Duperopope/artisans-comores/releases/tag/v0.1.3)
 
 ## Lancer et vérifier
 
@@ -24,4 +24,12 @@ L’export autonome est dans `out/`. Le déploiement GitHub Pages utilise la bra
 
 La typographie Manrope est incluse dans le dépôt sous licence SIL Open Font License, jointe dans `src/app/fonts/manrope-OFL.txt`. La construction ne télécharge aucune police et le site sert ces fichiers depuis son propre hébergement.
 
-Les instructions de lancement local, d’hébergement statique et de préparation GitHub Pages figurent dans [DISTRIBUTION.md](DISTRIBUTION.md). La version distribuée est 0.1.2.
+Les instructions de lancement local, d’hébergement statique et de préparation GitHub Pages figurent dans [DISTRIBUTION.md](DISTRIBUTION.md). La version distribuée est 0.1.3.
+
+## Essai guidé
+
+Le lien [Essai guidé](https://duperopope.github.io/artisans-comores/#demo) ouvre un exemple prérempli : choisissez un type de travaux, puis préparez le brouillon. Le résultat et son téléchargement utilisent le même formulaire que la saisie libre. Aucun compte, connexion ou envoi.
+
+Quittez avec le bouton ou Échap depuis le formulaire. Votre saisie et votre brouillon personnels sont restaurés ; rejouer ne réinitialise que les données fictives. Les données restent en mémoire et disparaissent à la fermeture de la page. Le lien fonctionne aussi sous `/contact/#demo`.
+
+Les tests de l’essai couvrent 320, 390 et 1440 pixels, le clavier, la conservation de la saisie, le téléchargement, les contrôles axe WCAG AA et le blocage de toute requête externe ou écriture réseau.
