@@ -13,7 +13,7 @@ export default function Footer() {
               Artisans<span className="text-terracotta-400">Comores</span>
             </div>
             <p className="text-white/60 text-sm font-inter leading-relaxed max-w-xs">
-              Un collectif de quatre artisans qualifiés aux Comores, au service de la diaspora comorienne en France.
+              Quatre fiches métier et douze exemples fictifs pour préparer un projet de travaux aux Comores.
             </p>
           </div>
 
@@ -42,12 +42,12 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="font-outfit font-semibold text-sm text-white/80 uppercase tracking-wider mb-4">
-              Contact
+              Votre projet
             </h3>
             <ul className="space-y-2 font-inter text-sm text-white/60" role="list">
               <li>
                 <Link href="/contact" className="hover:text-terracotta-400 transition-colors">
-                  Demander un devis
+                  Préparer un brouillon
                 </Link>
               </li>
               <li>
@@ -56,7 +56,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li className="text-white/55 text-xs pt-2">
-                Réponse sous 48h
+                Aucune demande transmise
               </li>
             </ul>
           </div>

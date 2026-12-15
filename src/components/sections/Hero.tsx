@@ -1,10 +1,10 @@
 "use client";
 
 import Animated from "@/components/ui/Animated";
-import { useContent } from "@/components/ContentProvider";
+import content from "@/data/content.json";
 
 export default function Hero() {
-  const c = useContent().hero;
+  const c = content.hero;
   return (
     <section
       className="relative overflow-hidden bg-ocean-950 text-white"
@@ -48,7 +48,7 @@ export default function Hero() {
 
           <Animated delay={0.2}>
             <div
-              className="mt-16 pt-8 border-t border-white/15 grid grid-cols-3 gap-6 max-w-sm"
+              className="mt-16 pt-8 border-t border-white/15 grid grid-cols-2 gap-6 max-w-sm"
               aria-label="Chiffres clés"
             >
               {c.stats.map((stat) => (

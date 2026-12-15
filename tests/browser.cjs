@@ -57,8 +57,8 @@ const server = createServer(root,prefix);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('main').count(), 1);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-        if (process.env.AXE_SOURCE) {
-          await page.addScriptTag({path:process.env.AXE_SOURCE});
+        {
+          await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
           const violations = await page.evaluate(async () => (await axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)})));
           assert.deepEqual(violations, [], 'Accessibility ' + route);
         }

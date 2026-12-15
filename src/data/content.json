@@ -1,8 +1,8 @@
 {
   "hero": {
     "badge": "Démonstration — Comores",
-    "headline": "Imaginez vos travaux aux Comores,",
-    "headlineAccent": "du métier au projet",
+    "headline": "Quels travaux prévoir",
+    "headlineAccent": "aux Comores ?",
     "subheadline": "Explorez quatre fiches métier et des exemples fictifs, puis préparez un brouillon de travaux sur votre appareil.",
     "cta1Text": "Préparer un brouillon",
     "cta2Text": "Explorer les métiers",
@@ -21,12 +21,12 @@
     {
       "id": "plombier",
       "title": "Plomberie",
-      "description": "Installation et réparation de canalisations, sanitaires, chauffe-eau et systèmes d'alimentation en eau. Interventions rapides sur toute l'île."
+      "description": "Installation et réparation de canalisations, équipements sanitaires, chauffe-eau et réseaux d’eau."
     },
     {
       "id": "electricien",
       "title": "Électricité",
-      "description": "Mise aux normes, installation de tableaux électriques, câblage, prises et éclairage. Travaux sûrs et conformes aux standards en vigueur."
+      "description": "Exemples de travaux sur un tableau électrique, un réseau de câbles, des prises et des éclairages."
     },
     {
       "id": "gros-oeuvre",
@@ -38,15 +38,5 @@
       "title": "Finition",
       "description": "Enduits, carrelage, peinture, pose de parquet et aménagements intérieurs. La touche finale qui transforme un chantier en foyer."
     }
-  ],
-  "contact": {
-    "sectionLabel": "Contactez-nous",
-    "heading": "Parlons de votre projet",
-    "subheading": "Décrivez-nous vos travaux. Nous vous répondons sous 48h avec un devis clair et détaillé, sans engagement.",
-    "features": [
-      "Réponse garantie sous 7 jours",
-      "Devis gratuit et sans engagement",
-      "Informations confidentielles et protégées"
-    ]
-  }
+  ]
 }

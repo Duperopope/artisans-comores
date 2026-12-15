@@ -2,11 +2,6 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@/components/AuthProvider";
-import UserMenu from "@/components/layout/UserMenu";
-
-const PLATFORM_URL = process.env.NEXT_PUBLIC_PLATFORM_URL;
-
 const navLinks = [
   { href: "/#services", label: "Nos services" },
   { href: "/galerie", label: "Galerie" },
@@ -16,7 +11,7 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const { user, loading, signOut } = useAuth();
+
 
   return (
     <header onKeyDown={(event) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }} className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-sand-200 shadow-sm">
@@ -43,38 +38,10 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-3">
-          {!user && !PLATFORM_URL && <Link href="/contact" className="btn-primary text-sm py-2 px-5">Brouillon de travaux</Link>}
-          {!loading && !user && PLATFORM_URL && (
-            <>
-              <Link
-                href={`${PLATFORM_URL}/login`}
-                className="font-inter text-sm font-medium text-ocean-600 hover:text-ocean-800 transition-colors inline-flex items-center gap-1.5 py-1"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                  <polyline points="10 17 15 12 10 7" />
-                  <line x1="15" y1="12" x2="3" y2="12" />
-                </svg>
-                Connexion
-              </Link>
-              <Link href="/contact" className="btn-primary text-sm py-2 px-5">
-                Brouillon de travaux
-              </Link>
-            </>
-          )}
-          {!loading && user && (
-            <>
-              <Link href="/contact" className="btn-primary text-sm py-2 px-5">
-                Brouillon de travaux
-              </Link>
-              <UserMenu />
-            </>
-          )}
+          <Link href="/contact" className="btn-primary text-sm py-2 px-5">Brouillon de travaux</Link>
         </div>
 
-        {/* Mobile menu button */}
         <div className="md:hidden flex items-center gap-2">
-          {!loading && user && <UserMenu />}
           <button
             ref={menuButton}
             aria-controls="mobile-navigation"
@@ -115,36 +82,6 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2 flex flex-col gap-2">
-              {!loading && !user && PLATFORM_URL && (
-                <Link
-                  href={`${PLATFORM_URL}/login`}
-                  className="flex items-center justify-center gap-2 text-sm font-medium text-ocean-600 border border-ocean-200 rounded-xl py-2.5 hover:bg-ocean-50 transition-colors"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                    <polyline points="10 17 15 12 10 7" />
-                    <line x1="15" y1="12" x2="3" y2="12" />
-                  </svg>
-                  Connexion
-                </Link>
-              )}
-              {!loading && user && (
-                <button
-                  onClick={() => {
-                    setMenuOpen(false);
-                    signOut();
-                  }}
-                  className="flex items-center justify-center gap-2 text-sm font-medium text-red-600 border border-red-200 rounded-xl py-2.5 hover:bg-red-50 transition-colors"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                  </svg>
-                  Déconnexion
-                </button>
-              )}
               <Link
                 href="/contact"
                 className="btn-primary text-sm w-full justify-center"

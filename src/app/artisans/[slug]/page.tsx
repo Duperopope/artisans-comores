@@ -14,11 +14,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const artisan = getArtisan(slug);
   if (!artisan) return {};
   return {
-    title: `${artisan.specialty} aux Comores — Artisans Comores`,
-    description: artisan.tagline,
+    title: `${artisan.specialty} aux Comores — Exemple fictif`,
+    description: "Fiche fictive. " + artisan.tagline,
     openGraph: {
-      title: `${artisan.specialty} aux Comores`,
-      description: artisan.tagline,
+      title: `${artisan.specialty} aux Comores — Démonstration`,
+      description: "Fiche fictive. " + artisan.tagline,
       locale: "fr_FR",
     },
   };

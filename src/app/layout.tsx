@@ -3,8 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { ContentProvider } from "@/components/ContentProvider";
-import { AuthProvider } from "@/components/AuthProvider";
 
 const typography = localFont({
   src: "./fonts/manrope.woff2",
@@ -31,14 +29,10 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Passer au contenu principal
         </a>
-        <AuthProvider>
-          <ContentProvider>
-            <div className="bg-sand-100 text-ocean-900 px-4 py-2 text-center text-sm">Maquette de démonstration · Profils et travaux fictifs · Aucune demande transmise</div>
-            <Navbar />
-            <main id="main-content">{children}</main>
-            <Footer />
-          </ContentProvider>
-        </AuthProvider>
+        <div className="bg-sand-100 text-ocean-900 px-4 py-2 text-center text-sm">Maquette de démonstration · Profils et travaux fictifs · Aucune demande transmise</div>
+        <Navbar />
+        <main id="main-content" tabIndex={-1}>{children}</main>
+        <Footer />
       </body>
     </html>
   );

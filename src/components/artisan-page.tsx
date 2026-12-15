@@ -11,7 +11,6 @@ interface ArtisanPageProps {
   tagline: string;
   description: string;
   services: Service[];
-  whatsapp: string;
   accentColor: string;
 }
 

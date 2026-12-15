@@ -2,7 +2,7 @@
 import Link from "next/link";
 
 import Animated from "@/components/ui/Animated";
-import { useContent } from "@/components/ContentProvider";
+import content from "@/data/content.json";
 
 const SERVICE_META: Record<string, {
   icon: React.ReactNode;
@@ -57,7 +57,7 @@ const SERVICE_META: Record<string, {
 };
 
 export default function Services() {
-  const services = useContent().services;
+  const services = content.services;
 
   return (
     <section id="services" className="scroll-mt-16 section-padding bg-sand-50">

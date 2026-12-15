@@ -44,4 +44,4 @@ Les deux constructions produisent le dossier out. Conserver chaque archive avant
 
 ## Limites
 
-La démonstration ne propose pas de réservation, de devis chiffré, de messagerie ou d’annuaire de vrais professionnels. Les fonctions d’administration des sources ne font pas partie de cette distribution autonome.
+La démonstration ne propose pas de réservation, de devis chiffré, de messagerie ou d’annuaire de vrais professionnels. Les données sont intégrées à la construction. Le site ne propose aucune connexion ni administration. Pour publier à une autre adresse, définissez SITE_URL avant de compiler afin de personnaliser le plan du site.

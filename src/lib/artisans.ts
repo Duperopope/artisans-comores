@@ -5,7 +5,6 @@ export type Artisan = {
   specialtySlug: string;
   tagline: string;
   description: string;
-  whatsapp: string;
   zone: string;
   experience: string;
   services: { title: string; detail: string }[];
@@ -21,7 +20,6 @@ export const artisans: Artisan[] = [
     tagline: "Installation, réparation et maintenance de tous vos réseaux d'eau",
     description:
       "Avec plus de 12 ans d'expérience aux Comores, Abou intervient sur tous types de chantiers : villas, maisons familiales, immeubles. Il maîtrise les installations sanitaires modernes et les réseaux traditionnels.",
-    whatsapp: "2697700001",
     zone: "Grande-Comore",
     experience: "12 ans d'expérience",
     color: "ocean",
@@ -42,7 +40,6 @@ export const artisans: Artisan[] = [
     tagline: "Installations électriques sûres, conformes et modernes",
     description:
       "Karim est électricien qualifié avec 10 ans d'expérience dans les installations basse tension. Il intervient du tableau électrique jusqu'aux prises, et propose également des solutions solaires adaptées aux Comores.",
-    whatsapp: "2697700002",
     zone: "Grande-Comore",
     experience: "10 ans d'expérience",
     color: "tropical",
@@ -63,7 +60,6 @@ export const artisans: Artisan[] = [
     tagline: "Fondations solides, murs porteurs, structure béton armé",
     description:
       "Saïd dirige une équipe spécialisée dans le gros œuvre depuis 15 ans. Des fondations à la charpente, il assure la solidité structurelle de votre bien immobilier aux Comores.",
-    whatsapp: "2697700003",
     zone: "Grande-Comore",
     experience: "15 ans d'expérience",
     color: "terracotta",
@@ -84,7 +80,6 @@ export const artisans: Artisan[] = [
     tagline: "L'élégance des détails qui transforment un chantier en foyer",
     description:
       "Ibrahim apporte la touche finale qui fait toute la différence. Carrelage, peinture, enduit, menuiserie — chaque espace est traité avec soin et précision pour un rendu impeccable.",
-    whatsapp: "2697700004",
     zone: "Grande-Comore",
     experience: "8 ans d'expérience",
     color: "ocean",
