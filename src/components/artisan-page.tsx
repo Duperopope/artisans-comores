@@ -36,7 +36,7 @@ export default function ArtisanPage({
           <p className="text-xl opacity-90 mb-6 max-w-xl mx-auto">{tagline}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact" className="btn-primary bg-white !text-gray-900 hover:!bg-gray-100">
-              Demander un devis
+              Préparer un brouillon
             </Link>
             <a
               aria-disabled="true"
@@ -53,9 +53,9 @@ export default function ArtisanPage({
       <section className="section bg-white">
         <div className="container-site grid md:grid-cols-2 gap-12">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Notre expertise</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Exemple de spécialité</h2>
             <p className="text-gray-600 leading-relaxed mb-6">{description}</p>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Nos prestations</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Exemples de prestations</h3>
             <ul className="space-y-3">
               {services.map((s) => (
                 <li key={s.title} className="flex gap-3">
@@ -70,7 +70,7 @@ export default function ArtisanPage({
           </div>
           <div className="artisan-card flex flex-col gap-6">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Zone d&apos;intervention</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Zone fictive</p>
               <p className="text-gray-900">Grande Comore, Anjouan, Mohéli</p>
             </div>
             <div>
@@ -78,12 +78,12 @@ export default function ArtisanPage({
               <p className="text-gray-900">Comorien, Français, Arabe</p>
             </div>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Délai de réponse</p>
-              <p className="text-gray-900">Sous 48h ouvrées</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-2">Démonstration</p>
+              <p className="text-gray-900">Aucune demande transmise</p>
             </div>
             <div className="pt-4 border-t border-gray-100">
               <Link href="/contact" className="btn-primary w-full text-center mb-3">
-                Demander un devis gratuit
+                Préparer un brouillon
               </Link>
               <a
                 aria-disabled="true"
@@ -92,7 +92,7 @@ export default function ArtisanPage({
                 className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg font-semibold text-white transition-colors"
                 style={{ backgroundColor: "#25D366" }}
               >
-                📱 Contacter via WhatsApp
+                Contact fictif · Maquette
               </a>
             </div>
           </div>

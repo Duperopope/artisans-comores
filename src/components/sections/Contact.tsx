@@ -96,7 +96,7 @@ export default function Contact() {
               <noscript>Activez JavaScript pour préparer un brouillon local. Aucun champ de saisie n’est disponible sans JavaScript.</noscript>
               <form hidden={!ready} onChange={() => setDraft("")} onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-6">
-                  Demande de devis
+                  Brouillon de travaux
                 </h3>
 
                 <p className="text-sm text-neutral-600">Démonstration du formulaire. Aucune demande ne sera transmise.</p>

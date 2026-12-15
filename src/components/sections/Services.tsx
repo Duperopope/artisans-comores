@@ -65,14 +65,14 @@ export default function Services() {
         <Animated>
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="inline-block text-sm font-inter font-semibold text-terracotta-600 uppercase tracking-wider mb-3">
-              Nos expertises
+              Fiches métier
             </span>
             <h2 className="section-heading mb-4">
-              Quatre corps de métier, une seule équipe
+              Quatre métiers à explorer
             </h2>
             <p className="text-neutral-500 font-inter leading-relaxed">
-              Nos artisans couvrent l&apos;ensemble des besoins d&apos;un chantier de rénovation,
-              de la structure jusqu&apos;aux finitions les plus soignées.
+              Ces fiches fictives illustrent les spécialités du bâtiment,
+              de la structure jusqu’aux finitions.
             </p>
           </div>
         </Animated>
