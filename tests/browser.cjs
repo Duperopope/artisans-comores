@@ -1,23 +1,11 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
-const http = require('node:http');
 const path = require('node:path');
-const root = path.resolve(__dirname, '../out');
-const prefix = '/artisans-comores';
-const server = http.createServer(async (req, res) => {
-  try {
-    let relative = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    if (!relative.startsWith(prefix + '/')) { res.writeHead(404).end(); return; }
-    relative = relative.slice(prefix.length);
-    let file = path.resolve(root, '.' + relative);
-    if (file !== root && !file.startsWith(root + path.sep)) throw Error('outside');
-    if ((await fs.stat(file)).isDirectory()) file = path.join(file, 'index.html');
-    const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.woff2':'font/woff2', '.svg':'image/svg+xml' };
-    res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
-    res.end(await fs.readFile(file));
-  } catch { res.writeHead(404).end(); }
-});
+const {createServer} = require('../scripts/serve-static.cjs');
+const root = path.resolve(process.env.SITE_DIR || path.join(__dirname, '../out'));
+const prefix = process.env.TEST_BASE_PATH ?? '/artisans-comores';
+const server = createServer(root,prefix);
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const origin = 'http://127.0.0.1:' + server.address().port;
