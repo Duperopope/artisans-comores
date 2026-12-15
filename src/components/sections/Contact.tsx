@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import Animated from "@/components/ui/Animated";
-import { useContent } from "@/components/ContentProvider";
+const subscribe = () => () => {};
 
 const FEATURE_ICONS = [
   <svg key="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-5 h-5">
@@ -26,14 +26,25 @@ const specialties = [
 ];
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const c = useContent().contact;
+  const [draft, setDraft] = useState("");
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  const c = {sectionLabel: "Maquette interactive", heading: "Préparez votre demande", subheading: "Rédigez un brouillon de travaux et téléchargez-le sur votre appareil. Cette démonstration ne transmet aucune demande.", features: ["Récapitulatif local", "Brouillon téléchargeable", "Aucune transmission du formulaire"]};
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setLoading(false);
-    setSubmitted(true);
+    if (!e.currentTarget.reportValidity()) return;
+    const values = new FormData(e.currentTarget);
+    const service = specialties.find(item => item.value === values.get("specialty"))?.label;
+    setDraft(["BROUILLON DE DEMANDE — NON TRANSMIS", "", ...[["Nom", values.get("name")], ["Téléphone", values.get("phone")], ["Email", values.get("email")], ["Travaux", service], ["Description", values.get("message")]].map(([label, value]) => label + " — " + String(value || "").trim())].join("\n"));
+  }
+
+  function downloadDraft() {
+    const url = URL.createObjectURL(new Blob([draft], {type: "text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "brouillon-travaux.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
@@ -64,23 +75,26 @@ export default function Contact() {
           </Animated>
 
           <Animated direction="right" delay={0.1} className="bg-white rounded-3xl p-8 shadow-glass">
-            {submitted && (
+            {draft && (
               <div className="text-center py-8" role="status" aria-live="polite">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-2">
-                  Envoi indisponible
+                  Votre brouillon est prêt
                 </h3>
                 <p className="text-neutral-500 font-inter text-sm">
-                  Ce formulaire de démonstration ne transmet aucune demande. Votre message n’a pas été envoyé.
+                  Ce récapitulatif reste sur votre appareil. Aucune demande n’a été transmise.
                 </p>
-                <button
-                  onClick={() => setSubmitted(false)}
+                <pre className="text-left whitespace-pre-wrap break-words my-4 text-sm">{draft}</pre>
+                <button type="button" onClick={downloadDraft} className="btn-primary">Télécharger le brouillon (.txt)</button>
+                <button type="button"
+                  onClick={() => setDraft("")}
                   className="btn-ghost mt-6 text-sm"
                 >
                   Revenir au formulaire
                 </button>
               </div>
             )}
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <noscript>Activez JavaScript pour préparer un brouillon local. Aucun champ de saisie n’est disponible sans JavaScript.</noscript>
+              <form hidden={!ready} onChange={() => setDraft("")} onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-outfit font-bold text-ocean-900 text-xl mb-6">
                   Demande de devis
                 </h3>
@@ -164,26 +178,10 @@ export default function Contact() {
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-primary w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
-                  aria-busy={loading}
-                >
-                  {loading ? (
-                    <>
-                      <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                      </svg>
-                      Envoi en cours…
-                    </>
-                  ) : (
-                    "Tester le formulaire"
-                  )}
-                </button>
+                <button type="submit" className="btn-primary w-full justify-center">Préparer mon brouillon</button>
 
                 <p className="text-xs text-neutral-400 font-inter text-center leading-relaxed">
-                  Vos données sont utilisées uniquement pour traiter votre demande.
+                  La saisie reste dans cette page et disparaît à sa fermeture. Seul le fichier que vous téléchargez est conservé sur votre appareil.
                 </p>
               </form>
           </Animated>

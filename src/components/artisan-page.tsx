@@ -21,10 +21,8 @@ export default function ArtisanPage({
   tagline,
   description,
   services,
-  whatsapp,
   accentColor,
 }: ArtisanPageProps) {
-  const whatsappUrl = `https://wa.me/${whatsapp}?text=Bonjour%2C%20je%20souhaite%20un%20devis%20pour%20des%20travaux%20de%20${encodeURIComponent(specialty.toLowerCase())}.`;
 
   return (
     <>
@@ -41,12 +39,12 @@ export default function ArtisanPage({
               Demander un devis
             </Link>
             <a
-              href={whatsappUrl}
+              aria-disabled="true"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold border-2 border-white text-white hover:bg-white hover:text-gray-900 transition-colors"
             >
-              📱 WhatsApp direct
+              Contact fictif · Maquette
             </a>
           </div>
         </div>
@@ -88,7 +86,7 @@ export default function ArtisanPage({
                 Demander un devis gratuit
               </Link>
               <a
-                href={whatsappUrl}
+                aria-disabled="true"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg font-semibold text-white transition-colors"
